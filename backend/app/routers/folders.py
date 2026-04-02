@@ -41,14 +41,26 @@ class FolderOut(BaseModel):
 FolderOut.model_rebuild()
 
 
+def folder_to_dict(f) -> dict:
+    return {
+        "id": f.id,
+        "name": f.name,
+        "parent_id": f.parent_id,
+        "folder_type": f.folder_type,
+        "path": f.path,
+        "description": f.description,
+        "created_at": f.created_at,
+        "children": [],
+    }
+
+
 def build_tree(folders: list, parent_id: Optional[int] = None) -> list:
     result = []
     for f in folders:
         if f.parent_id == parent_id:
-            children = build_tree(folders, f.id)
-            item = FolderOut.model_validate(f)
-            item.children = children
-            result.append(item)
+            item = folder_to_dict(f)
+            item["children"] = build_tree(folders, f.id)
+            result.append(FolderOut(**item))
     return result
 
 
@@ -81,7 +93,7 @@ async def create_folder(data: FolderCreate, db: AsyncSession = Depends(get_db)):
     db.add(folder)
     await db.commit()
     await db.refresh(folder)
-    return FolderOut.model_validate(folder)
+    return FolderOut(**folder_to_dict(folder))
 
 
 @router.put("/{folder_id}", response_model=FolderOut)
@@ -98,7 +110,7 @@ async def update_folder(folder_id: int, data: FolderUpdate, db: AsyncSession = D
     folder.updated_at = datetime.utcnow()
     await db.commit()
     await db.refresh(folder)
-    return FolderOut.model_validate(folder)
+    return FolderOut(**folder_to_dict(folder))
 
 
 @router.delete("/{folder_id}", status_code=204)

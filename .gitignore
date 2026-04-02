@@ -1,42 +1,85 @@
-# Python
+# ─── Python ───────────────────────────────────────────────────────────────────
 backend/venv/
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
 *.egg-info/
 dist/
 build/
+.Python
+*.pyx.md5
 
-# Banco de dados
-backend/*.db
-backend/*.sqlite3
+# ─── Banco de dados ───────────────────────────────────────────────────────────
+*.db
+*.sqlite3
+*.sqlite
 
-# Ambiente
+# ─── Variáveis de ambiente ────────────────────────────────────────────────────
 .env
+.env.local
+.env.*.local
 
-# Frontend
+# ─── Frontend ─────────────────────────────────────────────────────────────────
 frontend/node_modules/
 frontend/dist/
+frontend/.vite/
 
-# Build frontend (gerado por make build)
+# Build do frontend compilado para o backend
 backend/static/
 
-# Logs
+# Lock files (manter apenas um — o package-lock.json)
+# frontend/package-lock.json  ← manter no repo
+frontend/yarn.lock
+frontend/pnpm-lock.yaml
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
 logs/
 *.log
+*.log.*
+nohup.out
 
-# PID files
+# ─── PID / runtime ────────────────────────────────────────────────────────────
 .adf.pid
 .adf-frontend.pid
+*.pid
 
-# Editor
-.vscode/
-.idea/
+# ─── Dados gerados em runtime ─────────────────────────────────────────────────
+data/
+dags/__pycache__/
+pipelines/__pycache__/
+notebooks/.ipynb_checkpoints/
+
+# ─── Uploads / arquivos temporários ───────────────────────────────────────────
+uploads/
+tmp/
+temp/
+*.tmp
+*.bak
 *.swp
 *.swo
+*~
 
-# OS
+# ─── Editores ─────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# ─── Sistema Operacional ──────────────────────────────────────────────────────
 .DS_Store
+.DS_Store?
 Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ─── Certificados e chaves ────────────────────────────────────────────────────
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+service-account*.json
+credentials*.json

@@ -19,11 +19,13 @@ export default function PythonFileDetail() {
   const [outputOpen, setOutputOpen] = useState(true)
   const [running, setRunning] = useState(false)
 
-  const { data: file, isLoading } = useQuery({
+  const { data: file, isLoading } = useQuery<{ id: number; name: string; content: string; description?: string }>({
     queryKey: ['python-file', fileId],
-    queryFn: () => pythonFilesApi.getOne(fileId).then((r) => r.data),
-    onSuccess: (data: any) => setContent(data.content || ''),
-  } as any)
+    queryFn: () => pythonFilesApi.getOne(fileId).then((r) => {
+      setContent(r.data.content || '')
+      return r.data
+    }),
+  })
 
   const saveMutation = useMutation({
     mutationFn: () => pythonFilesApi.update(fileId, { content }),
